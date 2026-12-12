@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "meta": {"name": "Solar energy explainer", "description": "Vertical 9:16 sun, arrow and title with fades and slides."},
+  "settings": {"width": 720, "height": 1280, "fps": 30, "duration": 10},
+  "scenes": [
+    {
+      "id": "scene_1", "name": "The sun", "duration": 5, "background": "#0B1B3A",
+      "elements": [
+        {"id": "sun", "type": "circle", "x": 360, "y": 380, "radius": 120, "fill": "#FFC93C", "animations": [
+          {"property": "opacity", "from": 0, "to": 1, "start": 0, "duration": 1, "easing": "ease_out"},
+          {"property": "scale", "from": 0.4, "to": 1, "start": 0, "duration": 1.2, "easing": "ease_out"}
+        ]},
+        {"id": "ray", "type": "star", "x": 360, "y": 380, "width": 420, "height": 420, "points": 12, "innerRatio": 0.78, "fill": "#FFE08A", "opacity": 0.35, "animations": [
+          {"property": "rotation", "from": 0, "to": 90, "start": 0, "duration": 5}
+        ]},
+        {"id": "title", "type": "text", "x": 360, "y": 800, "width": 620, "text": "Sunlight\nis energy", "fontSize": 84, "fontWeight": "bold", "fill": "#FFFFFF", "animations": [
+          {"property": "opacity", "from": 0, "to": 1, "start": 0.8, "duration": 1, "easing": "ease_out"},
+          {"property": "y", "from": 860, "to": 800, "start": 0.8, "duration": 1, "easing": "ease_out"}
+        ]}
+      ]
+    },
+    {
+      "id": "scene_2", "name": "The panel", "duration": 5, "background": "#10294F",
+      "elements": [
+        {"id": "panel", "type": "rounded_rectangle", "x": 360, "y": 760, "width": 460, "height": 300, "cornerRadius": 24, "fill": "#2E6BE6", "stroke": "#9DC1FF", "strokeWidth": 6, "animations": [
+          {"property": "opacity", "from": 0, "to": 1, "start": 0, "duration": 0.8}
+        ]},
+        {"id": "arrow", "type": "arrow", "x": 360, "y": 420, "width": 220, "height": 110, "rotation": 90, "fill": "#FFC93C", "animations": [
+          {"property": "y", "from": 300, "to": 480, "start": 0.3, "duration": 1.5, "easing": "ease_in_out"},
+          {"property": "opacity", "from": 0, "to": 1, "start": 0.3, "duration": 0.6}
+        ]},
+        {"id": "caption", "type": "text", "x": 360, "y": 1060, "width": 620, "text": "Panels turn light\ninto electricity", "fontSize": 56, "fill": "#FFFFFF", "animations": [
+          {"property": "opacity", "from": 0, "to": 1, "start": 1.2, "duration": 1}
+        ]}
+      ]
+    }
+  ]
+}

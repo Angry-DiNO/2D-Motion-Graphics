@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "meta": {"name": "Animated title card", "description": "16:9 title with a sliding accent bar and colour shift."},
+  "settings": {"width": 1280, "height": 720, "fps": 30, "duration": 6},
+  "scenes": [
+    {
+      "id": "scene_1", "name": "Title", "duration": 6, "background": "#1B1033",
+      "elements": [
+        {"id": "bar", "type": "rounded_rectangle", "x": 640, "y": 440, "width": 520, "height": 12, "cornerRadius": 6, "fill": "#FF2BD6", "animations": [
+          {"property": "width", "from": 0, "to": 520, "start": 0.6, "duration": 1.2, "easing": "ease_out"},
+          {"property": "fill", "from": "#FF2BD6", "to": "#7B2CFF", "start": 2, "duration": 3, "easing": "ease_in_out"}
+        ]},
+        {"id": "title", "type": "text", "x": 640, "y": 340, "width": 1000, "text": "Your title here", "fontSize": 110, "fontWeight": "bold", "fill": "#FFFFFF", "animations": [
+          {"property": "opacity", "from": 0, "to": 1, "start": 0, "duration": 0.9, "easing": "ease_out"},
+          {"property": "scale", "from": 0.85, "to": 1, "start": 0, "duration": 0.9, "easing": "ease_out"}
+        ]},
+        {"id": "sub", "type": "text", "x": 640, "y": 520, "width": 1000, "text": "A subtitle that fades in", "fontSize": 46, "fill": "#D0BCFF", "animations": [
+          {"property": "opacity", "from": 0, "to": 1, "start": 1.4, "duration": 1}
+        ]}
+      ]
+    }
+  ]
+}
