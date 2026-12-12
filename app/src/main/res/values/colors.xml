@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Centralized Material 3 color tokens. Layouts reference theme attributes, not these directly. -->
+<resources>
+    <color name="md_primary">#6B3FD4</color>
+    <color name="md_on_primary">#FFFFFF</color>
+    <color name="md_primary_container">#E9DDFF</color>
+    <color name="md_on_primary_container">#22005D</color>
+    <color name="md_secondary">#9A2F8E</color>
+    <color name="md_on_secondary">#FFFFFF</color>
+    <color name="md_secondary_container">#FFD7F3</color>
+    <color name="md_on_secondary_container">#3A0035</color>
+    <color name="md_tertiary">#006A6A</color>
+    <color name="md_on_tertiary">#FFFFFF</color>
+    <color name="md_tertiary_container">#9CF1F0</color>
+    <color name="md_on_tertiary_container">#002020</color>
+    <color name="md_background">#FDF7FF</color>
+    <color name="md_on_background">#1D1B20</color>
+    <color name="md_surface">#FDF7FF</color>
+    <color name="md_on_surface">#1D1B20</color>
+    <color name="md_surface_variant">#E7E0EB</color>
+    <color name="md_on_surface_variant">#49454E</color>
+    <color name="md_surface_container_low">#F7F2FA</color>
+    <color name="md_surface_container">#F2ECF4</color>
+    <color name="md_surface_container_high">#ECE6EE</color>
+    <color name="md_outline">#7A757F</color>
+    <color name="md_outline_variant">#CAC4CF</color>
+    <color name="md_error">#BA1A1A</color>
+    <color name="md_on_error">#FFFFFF</color>
+    <color name="md_error_container">#FFDAD6</color>
+    <color name="md_on_error_container">#410002</color>
+    <color name="md_success">#1E6B32</color>
+    <color name="md_on_success">#FFFFFF</color>
+    <color name="md_success_container">#A6F4AE</color>
+    <color name="md_on_success_container">#002109</color>
+    <color name="md_inverse_surface">#322F35</color>
+    <color name="md_inverse_on_surface">#F5EFF7</color>
+    <color name="md_inverse_primary">#D0BCFF</color>
+    <color name="md_scrim">#99000000</color>
+    <color name="md_canvas_checker">#E2DCE6</color>
+    <!-- Brand colors (theme independent, used by the launcher icon). -->
+    <color name="brand_violet">#7B2CFF</color>
+    <color name="brand_magenta">#FF2BD6</color>
+    <color name="brand_ink">#07050C</color>
+</resources>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Centralized Material 3 color tokens. Layouts reference theme attributes, not these directly. -->
+<resources>
+    <color name="md_primary">#D0BCFF</color>
+    <color name="md_on_primary">#3A0B8F</color>
+    <color name="md_primary_container">#5224BB</color>
+    <color name="md_on_primary_container">#E9DDFF</color>
+    <color name="md_secondary">#FFABEE</color>
+    <color name="md_on_secondary">#5D0056</color>
+    <color name="md_secondary_container">#7D1474</color>
+    <color name="md_on_secondary_container">#FFD7F3</color>
+    <color name="md_tertiary">#80D5D4</color>
+    <color name="md_on_tertiary">#003737</color>
+    <color name="md_tertiary_container">#004F4F</color>
+    <color name="md_on_tertiary_container">#9CF1F0</color>
+    <color name="md_background">#0F0D13</color>
+    <color name="md_on_background">#E6E0E9</color>
+    <color name="md_surface">#0F0D13</color>
+    <color name="md_on_surface">#E6E0E9</color>
+    <color name="md_surface_variant">#49454E</color>
+    <color name="md_on_surface_variant">#CAC4CF</color>
+    <color name="md_surface_container_low">#1D1B20</color>
+    <color name="md_surface_container">#211F26</color>
+    <color name="md_surface_container_high">#2B2930</color>
+    <color name="md_outline">#948F99</color>
+    <color name="md_outline_variant">#49454E</color>
+    <color name="md_error">#FFB4AB</color>
+    <color name="md_on_error">#690005</color>
+    <color name="md_error_container">#93000A</color>
+    <color name="md_on_error_container">#FFDAD6</color>
+    <color name="md_success">#8AD794</color>
+    <color name="md_on_success">#003914</color>
+    <color name="md_success_container">#005321</color>
+    <color name="md_on_success_container">#A6F4AE</color>
+    <color name="md_inverse_surface">#E6E0E9</color>
+    <color name="md_inverse_on_surface">#322F35</color>
+    <color name="md_inverse_primary">#6B3FD4</color>
+    <color name="md_scrim">#CC000000</color>
+    <color name="md_canvas_checker">#1A1820</color>
+</resources>
