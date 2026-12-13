@@ -250,7 +250,8 @@ public final class FrameRenderer {
         String key = family + "|" + bold + "|" + italic;
         Typeface t = typefaces.get(key);
         if (t == null) {
-            int style = (bold ? Typeface.BOLD : 0) | (italic ? Typeface.ITALIC : 0);
+            int style = bold ? (italic ? Typeface.BOLD_ITALIC : Typeface.BOLD)
+                    : (italic ? Typeface.ITALIC : Typeface.NORMAL);
             t = Typeface.create(family == null ? "sans-serif" : family, style);
             typefaces.put(key, t);
         }
