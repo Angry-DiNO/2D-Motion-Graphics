@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Content swatches offered in the editor's color pickers. These are the user's drawing colors,
+         not UI colors, so they do not change with the light/dark theme. -->
+    <color name="swatch_white">#FFFFFF</color>
+    <color name="swatch_black">#101820</color>
+    <color name="swatch_gray">#8A8F98</color>
+    <color name="swatch_red">#E5484D</color>
+    <color name="swatch_orange">#F76B15</color>
+    <color name="swatch_yellow">#FFC93C</color>
+    <color name="swatch_green">#30A46C</color>
+    <color name="swatch_teal">#12A594</color>
+    <color name="swatch_blue">#2E6BE6</color>
+    <color name="swatch_violet">#7B2CFF</color>
+    <color name="swatch_magenta">#FF2BD6</color>
+    <color name="swatch_navy">#0B1B3A</color>
+
+    <array name="swatch_colors">
+        <item>@color/swatch_white</item>
+        <item>@color/swatch_black</item>
+        <item>@color/swatch_gray</item>
+        <item>@color/swatch_red</item>
+        <item>@color/swatch_orange</item>
+        <item>@color/swatch_yellow</item>
+        <item>@color/swatch_green</item>
+        <item>@color/swatch_teal</item>
+        <item>@color/swatch_blue</item>
+        <item>@color/swatch_violet</item>
+        <item>@color/swatch_magenta</item>
+        <item>@color/swatch_navy</item>
+    </array>
+</resources>
