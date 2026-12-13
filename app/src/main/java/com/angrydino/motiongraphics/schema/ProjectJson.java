@@ -5,6 +5,7 @@ import com.angrydino.motiongraphics.model.Colors;
 import com.angrydino.motiongraphics.model.Easing;
 import com.angrydino.motiongraphics.model.Element;
 import com.angrydino.motiongraphics.model.ElementType;
+import com.angrydino.motiongraphics.model.FontFamilies;
 import com.angrydino.motiongraphics.model.Project;
 import com.angrydino.motiongraphics.model.ProjectSettings;
 import com.angrydino.motiongraphics.model.PropertyAnimation;
@@ -46,7 +47,8 @@ public final class ProjectJson {
     private static final Set<String> ELEMENT_KEYS = setOf("id", "type", "name", "x", "y", "width",
             "height", "size", "radius", "rotation", "scale", "opacity", "fill", "stroke", "strokeWidth",
             "cornerRadius", "sides", "points", "innerRatio", "path", "text", "fontSize", "fontWeight",
-            "align", "visible", "locked", "animations");
+            "align", "visible", "locked", "animations", "start", "duration", "fontFamily", "fontStyle",
+            "letterSpacing", "lineHeight", "textBackground");
     private static final Set<String> ANIMATION_KEYS = setOf("property", "from", "to", "start",
             "duration", "easing");
     private static final List<String> ALIGNMENTS = Arrays.asList("left", "center", "right");
@@ -337,10 +339,43 @@ public final class ProjectJson {
             String weight = optString(o, "fontWeight", "normal", path + ".fontWeight", c);
             e.bold = "bold".equalsIgnoreCase(weight) || "700".equals(weight) || "800".equals(weight)
                     || "900".equals(weight);
+            e.italic = "italic".equalsIgnoreCase(optString(o, "fontStyle", "normal", path + ".fontStyle", c));
+            e.fontFamily = optString(o, "fontFamily", FontFamilies.DEFAULT, path + ".fontFamily", c);
+            if (!FontFamilies.isSupported(e.fontFamily)) {
+                c.warn(path + ".fontFamily", "Unsupported font \"" + e.fontFamily + "\"; using "
+                        + FontFamilies.DEFAULT);
+                e.fontFamily = FontFamilies.DEFAULT;
+            }
+            e.letterSpacing = optNumber(o, "letterSpacing", 0, path + ".letterSpacing", c);
+            if (e.letterSpacing < -1 || e.letterSpacing > 5) {
+                c.error(path + ".letterSpacing", "Must be between -1 and 5 (em)");
+            }
+            e.lineSpacing = optNumber(o, "lineHeight", 1, path + ".lineHeight", c);
+            if (e.lineSpacing < 0.3 || e.lineSpacing > 5) {
+                c.error(path + ".lineHeight", "Must be between 0.3 and 5");
+                e.lineSpacing = 1;
+            }
+            if (o.has("textBackground") && !"none".equals(o.opt("textBackground"))) {
+                e.hasBackground = true;
+                e.background = optColor(o, "textBackground", 0xFF000000, path + ".textBackground", c);
+            }
             e.align = optString(o, "align", "center", path + ".align", c);
             if (!ALIGNMENTS.contains(e.align)) {
                 c.error(path + ".align", "Must be left, center or right");
                 e.align = "center";
+            }
+        }
+        e.start = optNumber(o, "start", 0, path + ".start", c);
+        if (e.start < 0) {
+            c.error(path + ".start", "Must not be negative");
+        } else if (e.start >= scene.duration && scene.duration > 0) {
+            c.warn(path + ".start", "Starts at or after the end of the scene, so it will never be visible");
+        }
+        if (o.has("duration") && !o.isNull("duration")) {
+            e.clipDuration = optNumber(o, "duration", -1, path + ".duration", c);
+            if (e.clipDuration <= 0) {
+                c.error(path + ".duration", "Must be greater than 0");
+                e.clipDuration = -1;
             }
         }
         e.visible = optBoolean(o, "visible", true, path + ".visible", c);
@@ -546,6 +581,27 @@ public final class ProjectJson {
             o.put("fontSize", num(e.fontSize));
             o.put("fontWeight", e.bold ? "bold" : "normal");
             o.put("align", e.align);
+            if (!FontFamilies.DEFAULT.equals(e.fontFamily)) {
+                o.put("fontFamily", e.fontFamily);
+            }
+            if (e.italic) {
+                o.put("fontStyle", "italic");
+            }
+            if (e.letterSpacing != 0) {
+                o.put("letterSpacing", num(e.letterSpacing));
+            }
+            if (e.lineSpacing != 1) {
+                o.put("lineHeight", num(e.lineSpacing));
+            }
+            if (e.hasBackground) {
+                o.put("textBackground", Colors.toHex(e.background));
+            }
+        }
+        if (e.start != 0) {
+            o.put("start", num(e.start));
+        }
+        if (e.clipDuration >= 0) {
+            o.put("duration", num(e.clipDuration));
         }
         if (!e.visible) {
             o.put("visible", false);

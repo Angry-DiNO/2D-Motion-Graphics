@@ -21,4 +21,7 @@
     <dimen name="thumb_width">112dp</dimen>
     <dimen name="thumb_height">72dp</dimen>
     <dimen name="hero_logo">40dp</dimen>
+    <dimen name="editor_panel_height">260dp</dimen>
+    <dimen name="editor_icon_button">44dp</dimen>
+    <dimen name="swatch_size">32dp</dimen>
 </resources>

@@ -21,6 +21,7 @@ import com.angrydino.motiongraphics.data.ProjectRepository;
 import com.angrydino.motiongraphics.data.ProjectSummary;
 import com.angrydino.motiongraphics.data.StorageException;
 import com.angrydino.motiongraphics.ui.common.Messages;
+import com.angrydino.motiongraphics.ui.editor.EditorActivity;
 import com.angrydino.motiongraphics.ui.history.ExportHistoryActivity;
 import com.angrydino.motiongraphics.ui.preview.PreviewActivity;
 import com.angrydino.motiongraphics.ui.settings.SettingsActivity;
@@ -114,6 +115,12 @@ public class HomeActivity extends AppCompatActivity implements ProjectAdapter.Ca
 
     @Override
     public void onOpen(ProjectSummary p) {
+        Intent i = new Intent(this, EditorActivity.class);
+        i.putExtra(EditorActivity.EXTRA_PROJECT_ID, p.id);
+        startActivity(i);
+    }
+
+    private void onPreview(ProjectSummary p) {
         Intent i = new Intent(this, PreviewActivity.class);
         i.putExtra(PreviewActivity.EXTRA_PROJECT_ID, p.id);
         startActivity(i);
@@ -124,16 +131,20 @@ public class HomeActivity extends AppCompatActivity implements ProjectAdapter.Ca
         PopupMenu menu = new PopupMenu(this, anchor);
         Menu m = menu.getMenu();
         m.add(0, 1, 0, R.string.project_open);
-        m.add(0, 2, 1, R.string.project_rename);
-        m.add(0, 3, 2, R.string.project_duplicate);
-        m.add(0, 4, 3, R.string.project_export);
-        m.add(0, 5, 4, R.string.project_delete);
+        m.add(0, 6, 1, R.string.project_preview);
+        m.add(0, 2, 2, R.string.project_rename);
+        m.add(0, 3, 3, R.string.project_duplicate);
+        m.add(0, 4, 4, R.string.project_export);
+        m.add(0, 5, 5, R.string.project_delete);
         menu.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {
             @Override
             public boolean onMenuItemClick(MenuItem item) {
                 switch (item.getItemId()) {
                     case 1:
                         onOpen(p);
+                        return true;
+                    case 6:
+                        onPreview(p);
                         return true;
                     case 2:
                         promptRename(p);

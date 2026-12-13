@@ -31,6 +31,9 @@ public final class FrameRenderer {
     private final Paint fillPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint strokePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint textPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint textStrokePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint backgroundPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Map<String, Typeface> typefaces = new HashMap<String, Typeface>();
     private final Path path = new Path();
     private final RectF rect = new RectF();
     private final ElementState state = new ElementState();
@@ -43,6 +46,9 @@ public final class FrameRenderer {
         strokePaint.setStrokeJoin(Paint.Join.ROUND);
         strokePaint.setStrokeCap(Paint.Cap.ROUND);
         fillPaint.setStyle(Paint.Style.FILL);
+        textStrokePaint.setStyle(Paint.Style.STROKE);
+        textStrokePaint.setStrokeJoin(Paint.Join.ROUND);
+        backgroundPaint.setStyle(Paint.Style.FILL);
     }
 
     /** Draws the project at global time t, scaled to fit canvasWidth x canvasHeight. */
@@ -60,7 +66,7 @@ public final class FrameRenderer {
         canvas.drawColor(scene.background);
         for (int i = 0; i < scene.elements.size(); i++) {
             Element e = scene.elements.get(i);
-            if (!e.visible) {
+            if (!e.visible || !e.isActiveAt(position.localTime, scene.duration)) {
                 continue;
             }
             AnimationEvaluator.evaluate(e, position.localTime, state);
@@ -182,9 +188,10 @@ public final class FrameRenderer {
         if (e.text == null) {
             return;
         }
-        textPaint.setColor(Colors.withAlphaFactor(s.fill, s.opacity));
+        Typeface face = typeface(e.fontFamily, e.bold, e.italic);
+        textPaint.setTypeface(face);
         textPaint.setTextSize((float) e.fontSize);
-        textPaint.setTypeface(e.bold ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
+        textPaint.setLetterSpacing((float) e.letterSpacing);
         Paint.Align align = Paint.Align.CENTER;
         float x = 0;
         if ("left".equals(e.align)) {
@@ -197,12 +204,58 @@ public final class FrameRenderer {
         textPaint.setTextAlign(align);
         String[] lines = e.text.split("\n", -1);
         Paint.FontMetrics fm = textPaint.getFontMetrics();
-        float lineHeight = fm.descent - fm.ascent;
-        float total = lineHeight * lines.length;
-        float y = -total / 2 - fm.ascent;
-        for (int i = 0; i < lines.length; i++) {
-            canvas.drawText(lines[i], x, y + i * lineHeight, textPaint);
+        float pitch = (float) e.linePitch();
+        float total = pitch * lines.length;
+        float centerOffset = (fm.ascent + fm.descent) / 2f;
+
+        if (e.hasBackground) {
+            float widest = 0;
+            for (String line : lines) {
+                widest = Math.max(widest, textPaint.measureText(line));
+            }
+            float pad = (float) (e.fontSize * 0.3);
+            float left;
+            if (align == Paint.Align.LEFT) {
+                left = x;
+            } else if (align == Paint.Align.RIGHT) {
+                left = x - widest;
+            } else {
+                left = x - widest / 2;
+            }
+            rect.set(left - pad, -total / 2 - pad * 0.5f, left + widest + pad, total / 2 + pad * 0.5f);
+            backgroundPaint.setColor(Colors.withAlphaFactor(e.background, s.opacity));
+            canvas.drawRoundRect(rect, pad, pad, backgroundPaint);
         }
+
+        boolean outline = e.hasStroke && s.strokeWidth > 0;
+        if (outline) {
+            textStrokePaint.setTypeface(face);
+            textStrokePaint.setTextSize((float) e.fontSize);
+            textStrokePaint.setLetterSpacing((float) e.letterSpacing);
+            textStrokePaint.setTextAlign(align);
+            textStrokePaint.setStrokeWidth((float) s.strokeWidth);
+            textStrokePaint.setColor(Colors.withAlphaFactor(s.stroke, s.opacity));
+        }
+        textPaint.setColor(Colors.withAlphaFactor(s.fill, s.opacity));
+        for (int i = 0; i < lines.length; i++) {
+            float baseline = -total / 2 + pitch * (i + 0.5f) - centerOffset;
+            if (outline) {
+                canvas.drawText(lines[i], x, baseline, textStrokePaint);
+            }
+            canvas.drawText(lines[i], x, baseline, textPaint);
+        }
+    }
+
+    private Typeface typeface(String family, boolean bold, boolean italic) {
+        String key = family + "|" + bold + "|" + italic;
+        Typeface t = typefaces.get(key);
+        if (t == null) {
+            int style = bold ? (italic ? Typeface.BOLD_ITALIC : Typeface.BOLD)
+                    : (italic ? Typeface.ITALIC : Typeface.NORMAL);
+            t = Typeface.create(family == null ? "sans-serif" : family, style);
+            typefaces.put(key, t);
+        }
+        return t;
     }
 
     private Path customPath(Element e) {
